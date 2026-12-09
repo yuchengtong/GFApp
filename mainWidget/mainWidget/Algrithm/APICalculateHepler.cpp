@@ -1567,6 +1567,25 @@ bool APICalculateHepler::CalculateShootingAnalysisResult(OccView* occView, std::
 	reactionDegreeResult.insulatingheatMinReactionDegree = 0;
 	reactionDegreeResult.insulatingheatAvgReactionDegree = 0;
 	reactionDegreeResult.insulatingheatStandardReactionDegree = 0;
+
+	auto z_v = 2 * (shootInfo.speed - 439) / 861 -1;
+	auto z_G1 = 2 * (propellantInfo.g_1 - 252) / 496 - 1;
+	auto z_y = 2 * (propellantInfo.y - 1.013) / 1.980 - 1;
+	auto z_G2 = 2 * (propellantInfo.z - 0.507) / 0.985 - 1;
+	auto z_z = 2 * (propellantInfo.g_2 - 6.279) / 12.408 - 1;
+	// 起爆判别
+	double tempDetonation = 0.8091 + 0.5578 * z_v + 0.2804 * z_G1 - 2.8497 * z_y + 0.2409 * z_z + 0.0198 * z_G2 + 0.0442 * z_v * z_v - 0.2640 * z_v * z_G1 + 0.0842 * z_v * z_y + 0.0705 * z_v * z_z - 0.0192 * z_v * z_G2 - 0.3083 * z_G1 * z_G1 - 0.1475 * z_G1 * z_y - 0.2604 * z_G1 * z_z - 0.2045 * z_G1 * z_G2 - 0.7227 * z_y * z_y + 0.0678 * z_y * z_z - 0.0353 * z_y * z_G2 - 0.3327 * z_z * z_z + 0.3675 * z_z * z_G2 + 0.2690 * z_G2 * z_G2;
+	double detonationValue = 1 / (1 + exp(-tempDetonation));
+	if (detonationValue >= 0.5)
+	{
+		reactionDegreeResult.detonationFlag = true;
+	}
+	else
+	{
+		reactionDegreeResult.detonationFlag = false;
+	}
+	// 起爆时间
+	reactionDegreeResult.detonationTime = 3.2018 - 0.4634 * z_v - 0.2887 * z_G1 + 1.2705 * z_y + 0.0831 * z_z + 0.0977 * z_G2 + 0.4344 * z_v * z_v + 0.1734 * z_v * z_G1 - 0.3093 * z_v * z_y + 0.0282 * z_v * z_z - 0.0634 * z_v * z_G2 + 0.3485 * z_G1 * z_G1 - 0.0557 * z_G1 * z_y + 0.2686 * z_G1 * z_z - 0.0447 * z_G1 * z_G2 - 1.1421 * z_y * z_y - 0.1656 * z_y * z_z + 0.5590 * z_y * z_G2 - 0.0559 * z_z * z_z + 0.0255 * z_z * z_G2 - 0.1127 * z_G2 * z_G2;
 	reactionDegreeResult.propellantScreenFlag = true;
 	ModelDataManager::GetInstance()->SetShootReactionDegreeResult(reactionDegreeResult);
 
@@ -2415,6 +2434,34 @@ bool APICalculateHepler::CalculateFragmentationAnalysisResult(OccView* occView, 
 	reactionDegreeResult.insulatingheatMinReactionDegree = 0;
 	reactionDegreeResult.insulatingheatAvgReactionDegree = 0;
 	reactionDegreeResult.insulatingheatStandardReactionDegree = 0;
+
+
+	auto x1 = (fragmentationSettingInfo.speed - 100) / 1900;
+	auto x2 = (propellantInfo.g_1 - 100) / 650;
+	auto x3 = (propellantInfo.y - 1.500) / 3.000;
+	auto x4 = (propellantInfo.z - 0.500) / 2.000;
+	auto x5 = (propellantInfo.g_2 - 3.000) / 15.750;
+
+	// 起爆判别
+	double tempDetonation = 1.5322 + 3.0563 * x1 + 1.2135 * x2 - 11.1543 * x3 - 3.2663 * x4 + 4.4437 * x5 + 1.5568 * x1 * x1 + 0.8154 * x2 * x2 - 6.4826 * x3 * x3 - 1.2607 * x4 * x4 + 4.8993 * x5 * x5 + 1.7615 * x1 * x2 - 1.4317 * x1 * x3 + 0.4044 * x1 * x4 + 2.5639 * x1 * x5 - 3.5316 * x2 * x3 + 0.0092 * x2 * x4 + 2.6906 * x2 * x5 - 4.2020 * x3 * x4 - 2.9691 * x3 * x5 + 1.1571 * x4 * x5;
+	double detonationValue = 1 / (1 + exp(-tempDetonation));
+	if (detonationValue >= 0.5)
+	{
+		reactionDegreeResult.detonationFlag = true;
+	}
+	else
+	{
+		reactionDegreeResult.detonationFlag = false;
+	}
+	// 起爆时间
+	reactionDegreeResult.detonationTime = 4.8754 - 5.4875 * x1 - 3.4639 * x2 + 15.6405 * x3 + 1.0295 * x4 + 0.9619 * x5 + 2.2217 * x1 * x1 + 1.2759 * x2 * x2 - 0.0203 * x3 * x3 + 0.9399 * x4 * x4 - 0.9790 * x5 * x5 + 1.5619 * x1 * x2 - 8.8908 * x1 * x3 + 0.9743 * x1 * x4 + 1.3370 * x1 * x5 - 2.4787 * x2 * x3 - 0.8012 * x2 * x4 + 0.7305 * x2 * x5 + 2.3201 * x3 * x4 - 5.3022 * x3 * x5 - 2.2680 * x4 * x5;
+	// 最大反应度
+	auto propellantsMaxReactionDegree = 3.6676 + 2.8909 * x1 + 2.7873 * x2 - 23.4081 * x3 - 1.2000 * x4 + 4.8063 * x5 - 1.0628 * x1 * x1 - 2.9446 * x2 * x2 + 10.1323 * x3 * x3 - 0.6862 * x4 * x4 - 1.2320 * x5 * x5 + 0.3501 * x1 * x2 + 16.0665 * x1 * x3 - 3.9449 * x1 * x4 - 2.9993 * x1 * x5 + 1.6120 * x2 * x3 - 0.6338 * x2 * x4 + 3.3768 * x2 * x5 + 3.5710 * x3 * x4 - 3.9146 * x3 * x5 + 3.4928 * x4 * x5;
+	if (propellantsMaxReactionDegree >=1)
+	{
+		propellantsMaxReactionDegree = propellantsMaxReactionDegree * 0.57;
+	}
+	reactionDegreeResult.propellantsMaxReactionDegree = propellantsMaxReactionDegree;
 	reactionDegreeResult.propellantScreenFlag = true;
 	ModelDataManager::GetInstance()->SetFragmentationImpactReactionDegreeResult(reactionDegreeResult);
 

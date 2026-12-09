@@ -1394,6 +1394,10 @@ struct  ReactionDegreeResult {
 	double insulatingheatAvgReactionDegree = 0; //防隔热平均反应度
 	double insulatingheatStandardReactionDegree = 0; //防隔热反应度标准差
 
+	bool detonationFlag = false; //起爆判别（未起爆，起爆）
+	double detonationTime = 0; //起爆时间
+		
+
 	bool propellantScreenFlag = false; // 推进剂截屏标志
 };
 

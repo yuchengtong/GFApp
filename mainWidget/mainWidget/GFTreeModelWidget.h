@@ -25,6 +25,7 @@
 #include "OutheatPropertyWidget.h"
 #include "ParamAnalyWidget.h"
 #include "ReactionDegreeResultWidget.h"
+#include "ReactionDegreeDetonationResultWidget.h"
 
 
 
@@ -64,6 +65,7 @@ private slots:
 		TemperatureResultWidget* temperatureResultWidget,
 		OverpressureResultWidget* overpressureResultWidge,
 		ReactionDegreeResultWidget* reactionDegreeResultWidget,
+		ReactionDegreeDetonationResultWidget* reactionDegreeDetonationResultWidget,
 		SteelPropertyWidget* steelPropertyWidget,
 		PropellantPropertyWidget* propellantPropertyWidget,
 		InsulatingheatPropertyWidget* insulatingheatPropertyWidget,

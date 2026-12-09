@@ -32,6 +32,7 @@
 #include "DatabasePropertyWidget.h"
 #include "ReactionDegreeResultWidget.h"
 #include "NozzlePropertyWidget.h"
+#include "ReactionDegreeDetonationResultWidget.h"
 
 
 class GFImportModelWidget :public QWidget
@@ -77,13 +78,13 @@ public:
 	StrainResultWidget* GetShootStrainResultWidget() { return m_shootStrainResultWidget; }
 	TemperatureResultWidget* GetShootTemperatureResultWidget() { return m_shootTemperatureResultWidget; }
 	OverpressureResultWidget* GetShootOverpressureResultWidget() { return m_shootOverpressureResultWidge; }
-	ReactionDegreeResultWidget* GetShootReactionDegreeResultWidget() { return m_shootReactionDegreeResultWidget; }
+	ReactionDegreeDetonationResultWidget* GetShootReactionDegreeResultWidget() { return m_shootReactionDegreeResultWidget; }
 
 	StressResultWidget* GetFragmentationImpactStressResultWidget() { return m_fragmentationImpactStressResultWidget; }
 	StrainResultWidget* GetFragmentationImpactStrainResultWidget() { return m_fragmentationImpactStrainResultWidget; }
 	TemperatureResultWidget* GetFragmentationImpactTemperatureResultWidget() { return m_fragmentationImpactTemperatureResultWidget; }
 	OverpressureResultWidget* GetFragmentationImpactOverpressureResultWidget() { return m_fragmentationImpactOverpressureResultWidge; }
-	ReactionDegreeResultWidget* GetFragmentationImpactReactionDegreeResultWidget() { return m_fragmentationImpactReactionDegreeResultWidget; }
+	ReactionDegreeDetonationResultWidget* GetFragmentationImpactReactionDegreeResultWidget() { return m_fragmentationImpactReactionDegreeResultWidget; }
 
 	TemperatureResultWidget* GetFastCombustionTemperatureResultWidget() { return m_fastCombustionTemperatureResultWidget; }
 
@@ -159,7 +160,8 @@ private:
 	TemperatureResultWidget* m_shootTemperatureResultWidget = nullptr;
 	OverpressureResultWidget* m_shootOverpressureResultWidge = nullptr;
 	StrainResultWidget* m_shootStrainResultWidget = nullptr;
-	ReactionDegreeResultWidget* m_shootReactionDegreeResultWidget = nullptr;
+	//ReactionDegreeResultWidget* m_shootReactionDegreeResultWidget = nullptr;
+	ReactionDegreeDetonationResultWidget* m_shootReactionDegreeResultWidget = nullptr;
 
 	// ÉäÁ÷³å»÷½á¹û
 	StressResultWidget* m_jetImpactStressResultWidget = nullptr;
@@ -173,7 +175,8 @@ private:
 	TemperatureResultWidget* m_fragmentationImpactTemperatureResultWidget = nullptr;
 	OverpressureResultWidget* m_fragmentationImpactOverpressureResultWidge = nullptr;
 	StrainResultWidget* m_fragmentationImpactStrainResultWidget = nullptr;
-	ReactionDegreeResultWidget* m_fragmentationImpactReactionDegreeResultWidget = nullptr;
+	//ReactionDegreeResultWidget* m_fragmentationImpactReactionDegreeResultWidget = nullptr;
+	ReactionDegreeDetonationResultWidget* m_fragmentationImpactReactionDegreeResultWidget = nullptr;
 
 	// ±¬Õ¨³å»÷²¨½á¹û
 	StressResultWidget* m_explosiveBlastStressResultWidget = nullptr;

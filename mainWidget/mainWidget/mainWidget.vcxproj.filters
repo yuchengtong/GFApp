@@ -256,6 +256,9 @@
     <ClCompile Include="Algrithm\APIPolynomialFitter.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="PropertyWidget\ReactionDegreeDetonationResultWidget.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <QtMoc Include="occView.h">
@@ -451,6 +454,9 @@
       <Filter>Header Files</Filter>
     </QtMoc>
     <QtMoc Include="TableWrapDelegate.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="PropertyWidget\ReactionDegreeDetonationResultWidget.h">
       <Filter>Header Files</Filter>
     </QtMoc>
   </ItemGroup>

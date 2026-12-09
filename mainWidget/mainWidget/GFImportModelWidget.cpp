@@ -79,13 +79,13 @@ GFImportModelWidget::GFImportModelWidget(QWidget*parent)
 	m_shootTemperatureResultWidget = new TemperatureResultWidget();
 	m_shootOverpressureResultWidge = new OverpressureResultWidget();
 	m_shootStrainResultWidget = new StrainResultWidget();
-	m_shootReactionDegreeResultWidget = new ReactionDegreeResultWidget();
+	m_shootReactionDegreeResultWidget = new ReactionDegreeDetonationResultWidget();
 	// 破片结果
 	m_fragmentationImpactStressResultWidget = new StressResultWidget();
 	m_fragmentationImpactTemperatureResultWidget = new TemperatureResultWidget();
 	m_fragmentationImpactOverpressureResultWidge = new OverpressureResultWidget();
 	m_fragmentationImpactStrainResultWidget = new StrainResultWidget();
-	m_fragmentationImpactReactionDegreeResultWidget = new ReactionDegreeResultWidget();
+	m_fragmentationImpactReactionDegreeResultWidget = new ReactionDegreeDetonationResultWidget();
 	
 	// 快烤结果
 	m_fastCombustionTemperatureResultWidget = new TemperatureResultWidget();

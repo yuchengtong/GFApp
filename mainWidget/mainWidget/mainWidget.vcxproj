@@ -167,6 +167,7 @@
     <ClCompile Include="PropertyWidget\OutheatPropertyWidget.cpp" />
     <ClCompile Include="PropertyWidget\ProjectPropertyWidge.cpp" />
     <ClCompile Include="PropertyWidget\PropellantPropertyWidget.cpp" />
+    <ClCompile Include="PropertyWidget\ReactionDegreeDetonationResultWidget.cpp" />
     <ClCompile Include="PropertyWidget\ReactionDegreeResultWidget.cpp" />
     <ClCompile Include="PropertyWidget\SacrificeExplosionPropertyWidget.cpp" />
     <ClCompile Include="PropertyWidget\ShootPropertyWidget.cpp" />
@@ -260,6 +261,7 @@
     <QtMoc Include="PropertyWidget\ProjectPropertyWidge.h" />
   </ItemGroup>
   <ItemGroup>
+    <QtMoc Include="PropertyWidget\ReactionDegreeDetonationResultWidget.h" />
     <QtMoc Include="TableWrapDelegate.h" />
     <QtMoc Include="PropertyWidget\NozzlePropertyWidget.h" />
     <QtMoc Include="PropertyWidget\ReactionDegreeResultWidget.h" />

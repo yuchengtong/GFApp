@@ -3037,7 +3037,7 @@ void GFTreeModelWidget::contextMenuEvent(QContextMenuEvent* event)
 										react.metalsMaxReactionDegree, react.metalsMinReactionDegree, react.metalsAvgReactionDegree, react.metalsStandardReactionDegree,
 										react.propellantsMaxReactionDegree, react.propellantsMinReactionDegree, react.propellantsAvgReactionDegree, react.propellantsStandardReactionDegree,
 										react.outheatMaxReactionDegree, react.outheatMinReactionDegree, react.outheatAvgReactionDegree, react.outheatStandardReactionDegree,
-										react.insulatingheatMaxReactionDegree, react.insulatingheatMinReactionDegree, react.insulatingheatAvgReactionDegree, react.insulatingheatStandardReactionDegree);
+										react.insulatingheatMaxReactionDegree, react.insulatingheatMinReactionDegree, react.insulatingheatAvgReactionDegree, react.insulatingheatStandardReactionDegree, react.detonationFlag, react.detonationTime);
 
 									auto* tw = importModelWidget->GetShootPropertyWidget()->GetQTableWidget();
 									updateJudgement(tw, 10, 11, 12, resultValue[0], temp.metalsMaxTemperature, overpress.metalsMaxOverpressure);
@@ -3143,7 +3143,7 @@ void GFTreeModelWidget::contextMenuEvent(QContextMenuEvent* event)
 										react.metalsMaxReactionDegree, react.metalsMinReactionDegree, react.metalsAvgReactionDegree, react.metalsStandardReactionDegree,
 										react.propellantsMaxReactionDegree, react.propellantsMinReactionDegree, react.propellantsAvgReactionDegree, react.propellantsStandardReactionDegree,
 										react.outheatMaxReactionDegree, react.outheatMinReactionDegree, react.outheatAvgReactionDegree, react.outheatStandardReactionDegree,
-										react.insulatingheatMaxReactionDegree, react.insulatingheatMinReactionDegree, react.insulatingheatAvgReactionDegree, react.insulatingheatStandardReactionDegree);
+										react.insulatingheatMaxReactionDegree, react.insulatingheatMinReactionDegree, react.insulatingheatAvgReactionDegree, react.insulatingheatStandardReactionDegree, react.detonationFlag, react.detonationTime);
 
 									auto* tw = importModelWidget->GetFragmentationImpactPropertyWidget()->GetQTableWidget();
 									updateJudgement(tw, 11, 12, 13, resultValue[0], temp.metalsMaxTemperature, overpress.metalsMaxOverpressure);
@@ -3387,6 +3387,7 @@ void GFTreeModelWidget::exportWord(const QString& directory, QTreeWidgetItem* it
 							m_temperatureResultWidget,
 							m_overpressureResultWidge,
 							m_reactionDegreeResultWidget,
+							nullptr,
 							m_steelPropertyWidget,
 							m_propellantPropertyWidget,
 							m_insulatingheatPropertyWidget,
@@ -3505,6 +3506,7 @@ void GFTreeModelWidget::exportWord(const QString& directory, QTreeWidgetItem* it
 							m_temperatureResultWidget,
 							nullptr,
 							nullptr,
+							nullptr,
 							m_steelPropertyWidget,
 							m_propellantPropertyWidget,
 							m_insulatingheatPropertyWidget,
@@ -3609,6 +3611,7 @@ void GFTreeModelWidget::exportWord(const QString& directory, QTreeWidgetItem* it
 							nullptr,
 							nullptr,
 							m_temperatureResultWidget,
+							nullptr,
 							nullptr,
 							nullptr,
 							m_steelPropertyWidget,
@@ -3716,7 +3719,7 @@ void GFTreeModelWidget::exportWord(const QString& directory, QTreeWidgetItem* it
 						OverpressureResultWidget* m_overpressureResultWidge = gfParent->GetShootOverpressureResultWidget();
 						QTableWidget* m_overpressureTableWid = m_overpressureResultWidge->GetQTableWidget();
 
-						ReactionDegreeResultWidget* m_reactionDegreeResultWidget = gfParent->GetShootReactionDegreeResultWidget();
+						ReactionDegreeDetonationResultWidget* m_reactionDegreeResultWidget = gfParent->GetShootReactionDegreeResultWidget();
 
 						QMap<QString, QVariant> data = convertTextData(m_projectPropertyWidge,
 							m_geomPropertyWidget,
@@ -3726,6 +3729,7 @@ void GFTreeModelWidget::exportWord(const QString& directory, QTreeWidgetItem* it
 							m_strainResultWidget,
 							m_temperatureResultWidget,
 							m_overpressureResultWidge,
+							nullptr,
 							m_reactionDegreeResultWidget,
 							m_steelPropertyWidget,
 							m_propellantPropertyWidget,
@@ -3851,6 +3855,7 @@ void GFTreeModelWidget::exportWord(const QString& directory, QTreeWidgetItem* it
 							m_temperatureResultWidget,
 							m_overpressureResultWidge,
 							m_reactionDegreeResultWidget,
+							nullptr,
 							m_steelPropertyWidget,
 							m_propellantPropertyWidget,
 							m_insulatingheatPropertyWidget,
@@ -3959,7 +3964,7 @@ void GFTreeModelWidget::exportWord(const QString& directory, QTreeWidgetItem* it
 
 						OverpressureResultWidget* m_overpressureResultWidge = gfParent->GetFragmentationImpactOverpressureResultWidget();
 
-						ReactionDegreeResultWidget* m_reactionDegreeResultWidget = gfParent->GetFragmentationImpactReactionDegreeResultWidget();
+						ReactionDegreeDetonationResultWidget* m_reactionDegreeResultWidget = gfParent->GetFragmentationImpactReactionDegreeResultWidget();
 
 						QMap<QString, QVariant> data = convertTextData(m_projectPropertyWidge,
 							m_geomPropertyWidget,
@@ -3969,6 +3974,7 @@ void GFTreeModelWidget::exportWord(const QString& directory, QTreeWidgetItem* it
 							m_strainResultWidget,
 							m_temperatureResultWidget,
 							m_overpressureResultWidge,
+							nullptr,
 							m_reactionDegreeResultWidget,
 							m_steelPropertyWidget,
 							m_propellantPropertyWidget,
@@ -4095,6 +4101,7 @@ void GFTreeModelWidget::exportWord(const QString& directory, QTreeWidgetItem* it
 							m_temperatureResultWidget,
 							m_overpressureResultWidge,
 							m_reactionDegreeResultWidget,
+							nullptr,
 							m_steelPropertyWidget,
 							m_propellantPropertyWidget,
 							m_insulatingheatPropertyWidget,
@@ -4216,6 +4223,7 @@ void GFTreeModelWidget::exportWord(const QString& directory, QTreeWidgetItem* it
 							m_temperatureResultWidget,
 							m_overpressureResultWidge,
 							m_reactionDegreeResultWidget,
+							nullptr,
 							m_steelPropertyWidget,
 							m_propellantPropertyWidget,
 							m_insulatingheatPropertyWidget,
@@ -4324,6 +4332,7 @@ QMap<QString, QVariant> GFTreeModelWidget::convertTextData(ProjectPropertyWidge*
 	TemperatureResultWidget* temperatureResultWidget,
 	OverpressureResultWidget* overpressureResultWidge,
 	ReactionDegreeResultWidget* reactionDegreeResultWidget,
+	ReactionDegreeDetonationResultWidget* reactionDegreeDetonationResultWidget,
 	SteelPropertyWidget* steelPropertyWidget,
 	PropellantPropertyWidget* propellantPropertyWidget,
 	InsulatingheatPropertyWidget* insulatingheatPropertyWidget,
