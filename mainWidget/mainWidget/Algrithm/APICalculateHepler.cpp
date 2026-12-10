@@ -1586,6 +1586,18 @@ bool APICalculateHepler::CalculateShootingAnalysisResult(OccView* occView, std::
 	}
 	// 起爆时间
 	reactionDegreeResult.detonationTime = 3.2018 - 0.4634 * z_v - 0.2887 * z_G1 + 1.2705 * z_y + 0.0831 * z_z + 0.0977 * z_G2 + 0.4344 * z_v * z_v + 0.1734 * z_v * z_G1 - 0.3093 * z_v * z_y + 0.0282 * z_v * z_z - 0.0634 * z_v * z_G2 + 0.3485 * z_G1 * z_G1 - 0.0557 * z_G1 * z_y + 0.2686 * z_G1 * z_z - 0.0447 * z_G1 * z_G2 - 1.1421 * z_y * z_y - 0.1656 * z_y * z_z + 0.5590 * z_y * z_G2 - 0.0559 * z_z * z_z + 0.0255 * z_z * z_G2 - 0.1127 * z_G2 * z_G2;
+	
+	auto propellantsMaxReactionDegree = 0.803190 + 0.128790 * z_v + 0.075020 * z_G1 - 0.505480 * z_y - 0.000160 * z_z - 0.001200 * z_G2 + 0.009540 * z_v * z_v - 0.055840 * z_G1 * z_G1 - 0.279770 * z_y * z_y - 0.030990 * z_z * z_z + 0.070560 * z_G2 * z_G2 - 0.044410 * z_v * z_G1 + 0.081130 * z_v * z_y + 0.031420 * z_v * z_z + 0.040190 * z_v * z_G2 + 0.041520 * z_G1 * z_y - 0.022160 * z_G1 * z_z - 0.020340 * z_G1 * z_G2 - 0.026050 * z_y * z_z - 0.040480 * z_y * z_G2 + 0.077440 * z_z * z_G2;
+	if (propellantsMaxReactionDegree >= 1)
+	{
+		propellantsMaxReactionDegree = 1;
+	}
+	if (propellantsMaxReactionDegree <= 0)
+	{
+		propellantsMaxReactionDegree = 0;
+	}
+	reactionDegreeResult.propellantsMaxReactionDegree = propellantsMaxReactionDegree;
+
 	reactionDegreeResult.propellantScreenFlag = true;
 	ModelDataManager::GetInstance()->SetShootReactionDegreeResult(reactionDegreeResult);
 
@@ -2457,9 +2469,13 @@ bool APICalculateHepler::CalculateFragmentationAnalysisResult(OccView* occView, 
 	reactionDegreeResult.detonationTime = 4.8754 - 5.4875 * x1 - 3.4639 * x2 + 15.6405 * x3 + 1.0295 * x4 + 0.9619 * x5 + 2.2217 * x1 * x1 + 1.2759 * x2 * x2 - 0.0203 * x3 * x3 + 0.9399 * x4 * x4 - 0.9790 * x5 * x5 + 1.5619 * x1 * x2 - 8.8908 * x1 * x3 + 0.9743 * x1 * x4 + 1.3370 * x1 * x5 - 2.4787 * x2 * x3 - 0.8012 * x2 * x4 + 0.7305 * x2 * x5 + 2.3201 * x3 * x4 - 5.3022 * x3 * x5 - 2.2680 * x4 * x5;
 	// 最大反应度
 	auto propellantsMaxReactionDegree = 3.6676 + 2.8909 * x1 + 2.7873 * x2 - 23.4081 * x3 - 1.2000 * x4 + 4.8063 * x5 - 1.0628 * x1 * x1 - 2.9446 * x2 * x2 + 10.1323 * x3 * x3 - 0.6862 * x4 * x4 - 1.2320 * x5 * x5 + 0.3501 * x1 * x2 + 16.0665 * x1 * x3 - 3.9449 * x1 * x4 - 2.9993 * x1 * x5 + 1.6120 * x2 * x3 - 0.6338 * x2 * x4 + 3.3768 * x2 * x5 + 3.5710 * x3 * x4 - 3.9146 * x3 * x5 + 3.4928 * x4 * x5;
-	if (propellantsMaxReactionDegree >=1)
+	if (propellantsMaxReactionDegree >= 1)
 	{
-		propellantsMaxReactionDegree = propellantsMaxReactionDegree * 0.57;
+		propellantsMaxReactionDegree = 1;
+	}
+	if (propellantsMaxReactionDegree <= 0)
+	{
+		propellantsMaxReactionDegree = 0;
 	}
 	reactionDegreeResult.propellantsMaxReactionDegree = propellantsMaxReactionDegree;
 	reactionDegreeResult.propellantScreenFlag = true;
