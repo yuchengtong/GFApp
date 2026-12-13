@@ -4529,6 +4529,16 @@ QMap<QString, QVariant> GFTreeModelWidget::convertTextData(ProjectPropertyWidge*
 			
 	}
 
+	if (reactionDegreeDetonationResultWidget != nullptr)
+	{
+		QTableWidget* m_reactionDegreeTableWid = reactionDegreeDetonationResultWidget->GetQTableWidget();
+		data.insert("固体推进剂最大反应度", m_reactionDegreeTableWid->item(1, 2)->text());
+		data.insert("起爆判别", m_reactionDegreeTableWid->item(2, 2)->text());
+		data.insert("起爆时间", m_reactionDegreeTableWid->item(3, 2)->text());
+
+	}
+	
+
 	return data;
 }
 

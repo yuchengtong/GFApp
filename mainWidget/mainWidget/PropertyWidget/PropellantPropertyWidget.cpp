@@ -101,7 +101,7 @@ void PropellantPropertyWidget::initWidget()
 	m_tableWidget->setColumnWidth(1, itemWidth + m_tableWidget->verticalHeader()->width());
 
 	// 单位列
-	QStringList unitLabels = { " "," "," ", "kg/m^3", "/℃", "MPa","MPa"," ","℃","MPa","N", "W/(m∙℃)","J/(kg∙℃)"," "," "," "," "," "," "," " ," " ," " ," " ," " ," "," " };
+	QStringList unitLabels = { " "," "," ", "kg/m^3", "/℃", "MPa","MPa","—","℃","MPa","N", "W/(m∙℃)","J/(kg∙℃)","μs⁻¹ ","—","—","—","—","Mbar⁻²·μs⁻¹","—" ,"—" ,"—" ,"—" ,"—" ,"Mbar⁻¹·μs⁻¹（z=1）","—" };
 	for (int row = 0; row < unitLabels.size(); ++row) {
 		if (row != 0)
 		{
@@ -112,7 +112,7 @@ void PropellantPropertyWidget::initWidget()
 
 	}
 
-	QTableWidgetItem* unitColimnItem = m_tableWidget->item(12, 3);
+	QTableWidgetItem* unitColimnItem = m_tableWidget->item(24, 3);
 	int unitItemWidth = QFontMetrics(m_tableWidget->font()).width(unitColimnItem->text());
 	m_tableWidget->setColumnWidth(3, unitItemWidth + m_tableWidget->verticalHeader()->width());
 
