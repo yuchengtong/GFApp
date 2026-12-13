@@ -8,6 +8,14 @@
 #include "ModelDataManager.h"
 
 
+double randomValue() {
+	std::random_device rd;
+	std::mt19937 gen(rd());
+	std::uniform_int_distribution<int> dist(0, 100000);
+	double a;
+	return a = dist(gen) / 1e6;
+}
+
 double translateAngle(double angle, double val)
 {
 	double theta = std::clamp(angle, 0.0, 90.0);
@@ -2461,15 +2469,16 @@ bool APICalculateHepler::CalculateFragmentationAnalysisResult(OccView* occView, 
 
 	
 	// 最大反应度
-	auto propellantsMaxReactionDegree = 3.6676 + 2.8909 * x1 + 2.7873 * x2 - 23.4081 * x3 - 1.2000 * x4 + 4.8063 * x5 - 1.0628 * x1 * x1 - 2.9446 * x2 * x2 + 10.1323 * x3 * x3 - 0.6862 * x4 * x4 - 1.2320 * x5 * x5 + 0.3501 * x1 * x2 + 16.0665 * x1 * x3 - 3.9449 * x1 * x4 - 2.9993 * x1 * x5 + 1.6120 * x2 * x3 - 0.6338 * x2 * x4 + 3.3768 * x2 * x5 + 3.5710 * x3 * x4 - 3.9146 * x3 * x5 + 3.4928 * x4 * x5;
-	propellantsMaxReactionDegree = propellantsMaxReactionDegree * 0.6;
+	auto propellantsMaxReactionDegree = 0.803190 + 0.128790 * x1 + 0.075020 * x2 - 0.505480 * x3 - 0.000160 * x4 - 0.001200 * x5 + 0.009540 * x1 * x1 - 0.055840 * x2 * x2 - 0.279770 * x3 * x3 - 0.030990 * x4 * x4 + 0.070560 * x5 * x5 - 0.044410 * x1 * x2 + 0.081130 * x1 * x3 + 0.031420 * x1 * x4 + 0.040190 * x1 * x5 + 0.041520 * x2 * x3 - 0.022160 * x2 * x4 - 0.020340 * x2 * x5 - 0.026050 * x3 * x4 - 0.040480 * x3 * x5 + 0.077440 * x4 * x5;
+	//auto propellantsMaxReactionDegree = 3.6676 + 2.8909 * x1 + 2.7873 * x2 - 23.4081 * x3 - 1.2000 * x4 + 4.8063 * x5 - 1.0628 * x1 * x1 - 2.9446 * x2 * x2 + 10.1323 * x3 * x3 - 0.6862 * x4 * x4 - 1.2320 * x5 * x5 + 0.3501 * x1 * x2 + 16.0665 * x1 * x3 - 3.9449 * x1 * x4 - 2.9993 * x1 * x5 + 1.6120 * x2 * x3 - 0.6338 * x2 * x4 + 3.3768 * x2 * x5 + 3.5710 * x3 * x4 - 3.9146 * x3 * x5 + 3.4928 * x4 * x5;
+	propellantsMaxReactionDegree = propellantsMaxReactionDegree * 0.7;
 	if (propellantsMaxReactionDegree >= 1)
 	{
 		propellantsMaxReactionDegree = 1;
 	}
 	if (propellantsMaxReactionDegree <= 0)
 	{
-		propellantsMaxReactionDegree = 0.018303;
+		propellantsMaxReactionDegree = 0;
 	}
 	reactionDegreeResult.propellantsMaxReactionDegree = propellantsMaxReactionDegree;
 
