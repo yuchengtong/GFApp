@@ -162,6 +162,27 @@ DatabaseWidget::DatabaseWidget(QWidget* parent)
 	sacrificeExplosionAnalysisData->setText(0, "8.殉爆模型");
 	sacrificeExplosionAnalysisData->setIcon(0, QIcon(":/src/data_calculation.svg"));
 
+	QTreeWidgetItem* reactivityData = new QTreeWidgetItem();
+	reactivityData->setText(0, "9.反应度模型");
+	reactivityData->setIcon(0, QIcon(":/src/data_calculation.svg"));
+
+		QTreeWidgetItem* initiationCriterion = new QTreeWidgetItem();
+	initiationCriterion->setText(0, "起爆判据模型");
+	initiationCriterion->setIcon(0, QIcon(":/src/data_calculation.svg"));
+	QTreeWidgetItem* initiationTime = new QTreeWidgetItem();
+	initiationTime->setText(0, "起爆时间模型");
+	initiationTime->setIcon(0, QIcon(":/src/data_calculation.svg"));
+	QTreeWidgetItem* reactivityModel = new QTreeWidgetItem();
+	reactivityModel->setText(0, "反应度模型");
+	reactivityModel->setIcon(0, QIcon(":/src/data_calculation.svg"));
+	
+
+	reactivityData->addChild(initiationCriterion);
+	reactivityData->addChild(initiationTime);
+	reactivityData->addChild(reactivityModel);
+
+
+
 	calculation->addChild(fallAnalysisData);
 	calculation->addChild(fastCombustionAnalysisData);
 	calculation->addChild(slowCombustionAnalysisData);
@@ -170,6 +191,7 @@ DatabaseWidget::DatabaseWidget(QWidget* parent)
 	calculation->addChild(fragmentationImpactAnalysisData);
 	calculation->addChild(explosiveBlastAnalysisData);
 	calculation->addChild(sacrificeExplosionAnalysisData);
+	calculation->addChild(reactivityData);
 
 	treeWidget->expandAll();
 
@@ -661,6 +683,22 @@ void DatabaseWidget::onTreeItemClicked(QTreeWidgetItem* item) {
 		m_data = databaseInfo.m_judgmentData;
 		ui.queryTitle->setText("材料牌号");
 	}
+	else if (currentDataaseType == "9.反应度模型" || currentDataaseType == "起爆判据模型")
+	{
+		m_data = calculateDataInfo.m_initiationCriterionData;
+		ui.queryTitle->setText("材料牌号");
+	}
+	else if (currentDataaseType == "起爆时间模型")
+	{
+		m_data = calculateDataInfo.m_initiationTimeData;
+		ui.queryTitle->setText("材料牌号");
+	}
+	else if (currentDataaseType == "反应度模型")
+	{
+		m_data = calculateDataInfo.m_reactivityData;
+		ui.queryTitle->setText("材料牌号");
+	}
+	
 	else
 	{
 		m_data = calculateDataInfo.m_fallData;
