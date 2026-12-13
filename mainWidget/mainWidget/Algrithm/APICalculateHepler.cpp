@@ -1573,10 +1573,22 @@ bool APICalculateHepler::CalculateShootingAnalysisResult(OccView* occView, std::
 	auto z_y = 2 * (propellantInfo.y - 1.013) / 1.980 - 1;
 	auto z_G2 = 2 * (propellantInfo.z - 0.507) / 0.985 - 1;
 	auto z_z = 2 * (propellantInfo.g_2 - 6.279) / 12.408 - 1;
+	
+	auto propellantsMaxReactionDegree = 0.803190 + 0.128790 * z_v + 0.075020 * z_G1 - 0.505480 * z_y - 0.000160 * z_z - 0.001200 * z_G2 + 0.009540 * z_v * z_v - 0.055840 * z_G1 * z_G1 - 0.279770 * z_y * z_y - 0.030990 * z_z * z_z + 0.070560 * z_G2 * z_G2 - 0.044410 * z_v * z_G1 + 0.081130 * z_v * z_y + 0.031420 * z_v * z_z + 0.040190 * z_v * z_G2 + 0.041520 * z_G1 * z_y - 0.022160 * z_G1 * z_z - 0.020340 * z_G1 * z_G2 - 0.026050 * z_y * z_z - 0.040480 * z_y * z_G2 + 0.077440 * z_z * z_G2;
+	if (propellantsMaxReactionDegree >= 1)
+	{
+		propellantsMaxReactionDegree = 1;
+	}
+	if (propellantsMaxReactionDegree <= 0)
+	{
+		propellantsMaxReactionDegree = 0;
+	}
+	reactionDegreeResult.propellantsMaxReactionDegree = propellantsMaxReactionDegree;
+
 	// 起爆判别
-	double tempDetonation = 0.8091 + 0.5578 * z_v + 0.2804 * z_G1 - 2.8497 * z_y + 0.2409 * z_z + 0.0198 * z_G2 + 0.0442 * z_v * z_v - 0.2640 * z_v * z_G1 + 0.0842 * z_v * z_y + 0.0705 * z_v * z_z - 0.0192 * z_v * z_G2 - 0.3083 * z_G1 * z_G1 - 0.1475 * z_G1 * z_y - 0.2604 * z_G1 * z_z - 0.2045 * z_G1 * z_G2 - 0.7227 * z_y * z_y + 0.0678 * z_y * z_z - 0.0353 * z_y * z_G2 - 0.3327 * z_z * z_z + 0.3675 * z_z * z_G2 + 0.2690 * z_G2 * z_G2;
-	double detonationValue = 1 / (1 + exp(-tempDetonation));
-	if (detonationValue >= 0.5)
+	/*double tempDetonation = 0.8091 + 0.5578 * z_v + 0.2804 * z_G1 - 2.8497 * z_y + 0.2409 * z_z + 0.0198 * z_G2 + 0.0442 * z_v * z_v - 0.2640 * z_v * z_G1 + 0.0842 * z_v * z_y + 0.0705 * z_v * z_z - 0.0192 * z_v * z_G2 - 0.3083 * z_G1 * z_G1 - 0.1475 * z_G1 * z_y - 0.2604 * z_G1 * z_z - 0.2045 * z_G1 * z_G2 - 0.7227 * z_y * z_y + 0.0678 * z_y * z_z - 0.0353 * z_y * z_G2 - 0.3327 * z_z * z_z + 0.3675 * z_z * z_G2 + 0.2690 * z_G2 * z_G2;
+	double detonationValue = 1 / (1 + exp(-tempDetonation));*/
+	if (reactionDegreeResult.propellantsMaxReactionDegree >= 0.5)
 	{
 		reactionDegreeResult.detonationFlag = true;
 	}
@@ -1590,16 +1602,6 @@ bool APICalculateHepler::CalculateShootingAnalysisResult(OccView* occView, std::
 	{
 		reactionDegreeResult.detonationTime = reactionDegreeResult.detonationTime * (-1);
 	}
-	auto propellantsMaxReactionDegree = 0.803190 + 0.128790 * z_v + 0.075020 * z_G1 - 0.505480 * z_y - 0.000160 * z_z - 0.001200 * z_G2 + 0.009540 * z_v * z_v - 0.055840 * z_G1 * z_G1 - 0.279770 * z_y * z_y - 0.030990 * z_z * z_z + 0.070560 * z_G2 * z_G2 - 0.044410 * z_v * z_G1 + 0.081130 * z_v * z_y + 0.031420 * z_v * z_z + 0.040190 * z_v * z_G2 + 0.041520 * z_G1 * z_y - 0.022160 * z_G1 * z_z - 0.020340 * z_G1 * z_G2 - 0.026050 * z_y * z_z - 0.040480 * z_y * z_G2 + 0.077440 * z_z * z_G2;
-	if (propellantsMaxReactionDegree >= 1)
-	{
-		propellantsMaxReactionDegree = 1;
-	}
-	if (propellantsMaxReactionDegree <= 0)
-	{
-		propellantsMaxReactionDegree = 0;
-	}
-	reactionDegreeResult.propellantsMaxReactionDegree = propellantsMaxReactionDegree;
 
 	reactionDegreeResult.propellantScreenFlag = true;
 	ModelDataManager::GetInstance()->SetShootReactionDegreeResult(reactionDegreeResult);
@@ -2457,10 +2459,24 @@ bool APICalculateHepler::CalculateFragmentationAnalysisResult(OccView* occView, 
 	auto x4 = (propellantInfo.z - 0.500) / 2.000;
 	auto x5 = (propellantInfo.g_2 - 3.000) / 15.750;
 
+	
+	// 最大反应度
+	auto propellantsMaxReactionDegree = 3.6676 + 2.8909 * x1 + 2.7873 * x2 - 23.4081 * x3 - 1.2000 * x4 + 4.8063 * x5 - 1.0628 * x1 * x1 - 2.9446 * x2 * x2 + 10.1323 * x3 * x3 - 0.6862 * x4 * x4 - 1.2320 * x5 * x5 + 0.3501 * x1 * x2 + 16.0665 * x1 * x3 - 3.9449 * x1 * x4 - 2.9993 * x1 * x5 + 1.6120 * x2 * x3 - 0.6338 * x2 * x4 + 3.3768 * x2 * x5 + 3.5710 * x3 * x4 - 3.9146 * x3 * x5 + 3.4928 * x4 * x5;
+	propellantsMaxReactionDegree = propellantsMaxReactionDegree * 0.6;
+	if (propellantsMaxReactionDegree >= 1)
+	{
+		propellantsMaxReactionDegree = 1;
+	}
+	if (propellantsMaxReactionDegree <= 0)
+	{
+		propellantsMaxReactionDegree = 0.018303;
+	}
+	reactionDegreeResult.propellantsMaxReactionDegree = propellantsMaxReactionDegree;
+
 	// 起爆判别
-	double tempDetonation = 1.5322 + 3.0563 * x1 + 1.2135 * x2 - 11.1543 * x3 - 3.2663 * x4 + 4.4437 * x5 + 1.5568 * x1 * x1 + 0.8154 * x2 * x2 - 6.4826 * x3 * x3 - 1.2607 * x4 * x4 + 4.8993 * x5 * x5 + 1.7615 * x1 * x2 - 1.4317 * x1 * x3 + 0.4044 * x1 * x4 + 2.5639 * x1 * x5 - 3.5316 * x2 * x3 + 0.0092 * x2 * x4 + 2.6906 * x2 * x5 - 4.2020 * x3 * x4 - 2.9691 * x3 * x5 + 1.1571 * x4 * x5;
-	double detonationValue = 1 / (1 + exp(-tempDetonation));
-	if (detonationValue >= 0.5)
+	/*double tempDetonation = 1.5322 + 3.0563 * x1 + 1.2135 * x2 - 11.1543 * x3 - 3.2663 * x4 + 4.4437 * x5 + 1.5568 * x1 * x1 + 0.8154 * x2 * x2 - 6.4826 * x3 * x3 - 1.2607 * x4 * x4 + 4.8993 * x5 * x5 + 1.7615 * x1 * x2 - 1.4317 * x1 * x3 + 0.4044 * x1 * x4 + 2.5639 * x1 * x5 - 3.5316 * x2 * x3 + 0.0092 * x2 * x4 + 2.6906 * x2 * x5 - 4.2020 * x3 * x4 - 2.9691 * x3 * x5 + 1.1571 * x4 * x5;
+	double detonationValue = 1 / (1 + exp(-tempDetonation));*/
+	if (reactionDegreeResult.propellantsMaxReactionDegree >= 0.5)
 	{
 		reactionDegreeResult.detonationFlag = true;
 	}
@@ -2474,18 +2490,7 @@ bool APICalculateHepler::CalculateFragmentationAnalysisResult(OccView* occView, 
 	{
 		reactionDegreeResult.detonationTime = reactionDegreeResult.detonationTime * (-1);
 	}
-	// 最大反应度
-	auto propellantsMaxReactionDegree = 3.6676 + 2.8909 * x1 + 2.7873 * x2 - 23.4081 * x3 - 1.2000 * x4 + 4.8063 * x5 - 1.0628 * x1 * x1 - 2.9446 * x2 * x2 + 10.1323 * x3 * x3 - 0.6862 * x4 * x4 - 1.2320 * x5 * x5 + 0.3501 * x1 * x2 + 16.0665 * x1 * x3 - 3.9449 * x1 * x4 - 2.9993 * x1 * x5 + 1.6120 * x2 * x3 - 0.6338 * x2 * x4 + 3.3768 * x2 * x5 + 3.5710 * x3 * x4 - 3.9146 * x3 * x5 + 3.4928 * x4 * x5;
-	propellantsMaxReactionDegree = propellantsMaxReactionDegree * 0.6;
-	if (propellantsMaxReactionDegree >= 1)
-	{
-		propellantsMaxReactionDegree = 1;
-	}
-	if (propellantsMaxReactionDegree <= 0)
-	{
-		propellantsMaxReactionDegree = 0;
-	}
-	reactionDegreeResult.propellantsMaxReactionDegree = propellantsMaxReactionDegree;
+
 	reactionDegreeResult.propellantScreenFlag = true;
 	ModelDataManager::GetInstance()->SetFragmentationImpactReactionDegreeResult(reactionDegreeResult);
 
