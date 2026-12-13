@@ -5547,7 +5547,7 @@ bool APISetNodeValue::CalculateAllFragmentationReactionDegreeNodeValues()
 	const double semi_minor_x_1 = semi_major_z_1 * 2.5;
 	const double axisX = semi_minor_x_1 * 0.7;
 	const double axisY = semi_major_z_1;
-	const double redRadius = 0.82;
+	const double redRadius = 0.90;
 
 	if (!modelMeshInfo.propellantMesh.IsNull()) {
 		TColStd_PackedMapOfInteger nodes = modelMeshInfo.propellantMesh->GetAllNodes();
