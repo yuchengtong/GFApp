@@ -3868,15 +3868,15 @@ bool APISetNodeValue::CalculateAllShootReactionDegreeNodeValues()
 
 	//y,x方向宽度
 	std::vector<std::pair<double, double>> ellipses = {
-		{12, 30},
-		{semi_minor_x_1 * 0.2, semi_major_z_1 * 0.5},
-		{semi_minor_x_1 * 0.25, semi_major_z_1 * 0.55},
-		{semi_minor_x_1 * 0.3, semi_major_z_1 * 0.6},
-		{semi_minor_x_1 * 0.35, semi_major_z_1 * 0.65},
-		{semi_minor_x_1 * 0.4, semi_major_z_1 * 0.7},
-		{semi_minor_x_1 * 0.45, semi_major_z_1 * 0.8},
-		{semi_minor_x_1 * 0.5, semi_major_z_1 * 0.9},
-		{semi_minor_x_1 * 0.55, semi_major_z_1 * 1.0}
+		{semi_minor_x_1 * 0.1, semi_major_z_1 * 0.2},//子弹，灰色
+		{semi_minor_x_1 * 0.13, semi_major_z_1 * 0.23},//红色
+		{semi_minor_x_1 * 0.18, semi_major_z_1 * 0.25},
+		{semi_minor_x_1 * 0.23, semi_major_z_1 * 0.30},
+		{semi_minor_x_1 * 0.28, semi_major_z_1 * 0.33},
+		{semi_minor_x_1 * 0.33, semi_major_z_1 * 0.35},
+		{semi_minor_x_1 * 0.38, semi_major_z_1 * 0.40},
+		{semi_minor_x_1 * 0.43, semi_major_z_1 * 0.45},
+		{semi_minor_x_1 * 0.5, semi_major_z_1 * 0.55}
 	};
 
 	auto isInEllipse = [](double x, double z, double cx, double cz, double a, double b) -> bool {
@@ -5578,18 +5578,13 @@ bool APISetNodeValue::CalculateAllFragmentationReactionDegreeNodeValues()
 	const double semi_major_z_1 = (y_max - y_min) * 0.55;
 	const double semi_minor_x_1 = semi_major_z_1 * 2.5;
 
-	//y，x方向宽度
-	std::vector<std::pair<double, double>> ellipses = {
-		{100,80},
-		{semi_minor_x_1 * 0.55, semi_major_z_1 * 0.60},
-		{semi_minor_x_1 * 0.58, semi_major_z_1 * 0.62},
-		{semi_minor_x_1 * 0.59, semi_major_z_1 * 0.64},
-		{semi_minor_x_1 * 0.60, semi_major_z_1 * 0.66},
-		{semi_minor_x_1 * 0.61, semi_major_z_1 * 0.68},
-		{semi_minor_x_1 * 0.62, semi_major_z_1 * 0.70},
-		{semi_minor_x_1 * 0.63, semi_major_z_1 * 0.72},
-		{semi_minor_x_1 * 0.66, semi_major_z_1 * 0.74}
-	};
+	// 灰色矩形：first 为沿壁半宽，second 为从壁面往里的高度
+	const double rectHalfX = 150.0;
+	const double rectHeight = 100.0;
+	// 红色椭圆的长短轴比，后续颜色按 scales 等比例放大
+	const double redAspect = (semi_major_z_1 > gp::Resolution())
+		? (semi_minor_x_1 * 0.25) / (semi_major_z_1 * 0.30) : 1.0;
+	const double scales[8] = {1.0, 1.2, 1.5, 1.7, 1.9, 2.2, 2.3, 2.5};
 
 	auto isInEllipse = [](double x, double z, double cx, double cz, double a, double b) -> bool {
 		double dx = x - cx;
@@ -5598,6 +5593,12 @@ bool APISetNodeValue::CalculateAllFragmentationReactionDegreeNodeValues()
 		double value = (dx * dx) / (a * a) + (dz * dz) / (b * b);
 		return value <= 1.0 + 1e-9;
 	};
+
+	// 圆心在矩形内侧边上，红色边界只经过矩形贴壁的两个角
+	const double inward = rectHeight;
+	const double cy = k + inward;
+	const double redB = std::sqrt((rectHalfX * rectHalfX) / (redAspect * redAspect) + inward * inward);
+	const double redA = redAspect * redB;
 
 	if (!modelMeshInfo.propellantMesh.IsNull()) {
 		TColStd_PackedMapOfInteger nodes = modelMeshInfo.propellantMesh->GetAllNodes();
@@ -5608,15 +5609,15 @@ bool APISetNodeValue::CalculateAllFragmentationReactionDegreeNodeValues()
 			double y = coords->Value(id, 2);
 
 			double value;
-			if (isInEllipse(x, y, h, k, ellipses[0].first, ellipses[0].second)) value = -1.0;
-			else if (isInEllipse(x, y, h, k, ellipses[1].first, ellipses[1].second)) value = maxVal;
-			else if (isInEllipse(x, y, h, k, ellipses[2].first, ellipses[2].second)) value = minVal + (maxVal - minVal) * 7.5 / 9.0;
-			else if (isInEllipse(x, y, h, k, ellipses[3].first, ellipses[3].second)) value = minVal + (maxVal - minVal) * 6.5 / 9.0;
-			else if (isInEllipse(x, y, h, k, ellipses[4].first, ellipses[4].second)) value = minVal + (maxVal - minVal) * 5.5 / 9.0;
-			else if (isInEllipse(x, y, h, k, ellipses[5].first, ellipses[5].second)) value = minVal + (maxVal - minVal) * 4.5 / 9.0;
-			else if (isInEllipse(x, y, h, k, ellipses[6].first, ellipses[6].second)) value = minVal + (maxVal - minVal) * 3.5 / 9.0;
-			else if (isInEllipse(x, y, h, k, ellipses[7].first, ellipses[7].second)) value = minVal + (maxVal - minVal) * 2.5 / 9.0;
-			else if (isInEllipse(x, y, h, k, ellipses[8].first, ellipses[8].second)) value = minVal + (maxVal - minVal) * 1.5 / 9.0;
+			if (std::fabs(x - h) <= rectHalfX && y >= k && y <= k + rectHeight) value = -1.0;
+			else if (isInEllipse(x, y, h, cy, redA * scales[0], redB * scales[0])) value = maxVal;
+			else if (isInEllipse(x, y, h, cy, redA * scales[1], redB * scales[1])) value = minVal + (maxVal - minVal) * 7.5 / 9.0;
+			else if (isInEllipse(x, y, h, cy, redA * scales[2], redB * scales[2])) value = minVal + (maxVal - minVal) * 6.5 / 9.0;
+			else if (isInEllipse(x, y, h, cy, redA * scales[3], redB * scales[3])) value = minVal + (maxVal - minVal) * 5.5 / 9.0;
+			else if (isInEllipse(x, y, h, cy, redA * scales[4], redB * scales[4])) value = minVal + (maxVal - minVal) * 4.5 / 9.0;
+			else if (isInEllipse(x, y, h, cy, redA * scales[5], redB * scales[5])) value = minVal + (maxVal - minVal) * 3.5 / 9.0;
+			else if (isInEllipse(x, y, h, cy, redA * scales[6], redB * scales[6])) value = minVal + (maxVal - minVal) * 2.5 / 9.0;
+			else if (isInEllipse(x, y, h, cy, redA * scales[7], redB * scales[7])) value = minVal + (maxVal - minVal) * 1.5 / 9.0;
 			else value = minVal;
 
 			resultInfo.propellantReactionDegreeNodeValues.push_back(value);
